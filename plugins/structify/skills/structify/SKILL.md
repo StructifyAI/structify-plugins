@@ -96,16 +96,16 @@ Database migrations should include `COMMENT ON TABLE ... IS '...'` when creating
 
 `structify dev --once` uploads local interface edits to the dev sandbox, prints the preview URL, and exits; chain checks after it, e.g. `structify dev --once && structify exec -c 'npx tsrs --noEmit'`. Plain `structify dev` keeps watching for a live preview; never background it and wait with a fixed sleep. `structify exec` can connect without dev, but does not upload local edits. Exec accepts a script file, stdin, or `-c` Bash source; use a file or stdin for scripts with nested quoting. It targets the selected dev sandbox, not an arbitrary published run's sandbox. `structify screenshot [--path '/page?q'] [--output FILE]` saves a PNG of the same sandbox's interface, so view it after dev has uploaded your edits.
 
-## Run a local or published pipeline
+## Run a pipeline
 
 From its project checkout:
 
 ```bash
 structify run pipelines/my-pipeline --params '{"limit":10}' --wait
-structify run pipelines/my-pipeline --published --params '{"limit":10}' --wait
+structify run pipelines/my-pipeline --sensitive --params '{"limit":10}' --wait
 ```
 
-By default, `run` captures the local pipeline files, uploads them to the project's workspace, and runs that snapshot without publishing. It does not require `dev`. Use `--published` to run the deployed schedule without uploading local edits. A workspace run skips sensitive steps and the steps downstream of them. `--published` executes sensitive steps, so inspect the pipeline before running it that way. Without `--wait`, the command returns the launched session ID. A timeout or interrupted wait does not cancel the remote run. If launch fails ambiguously, inspect run history before retrying.
+By default, `run` captures the local pipeline files, uploads them to the project's workspace, and runs that snapshot without publishing. It does not require `dev`. A workspace run skips sensitive steps and the steps downstream of them. `--sensitive` executes them too, still from the uploaded local source, so inspect the pipeline before running it that way. No chat reviews a CLI run or repairs its failure; read its result and logs yourself. Without `--wait`, the command returns the launched session ID. A timeout or interrupted wait does not cancel the remote run. If launch fails ambiguously, inspect run history before retrying.
 
 ## Inspect workflow runs and logs
 
