@@ -26,10 +26,12 @@ Inspect mutating operations before invoking them. Read-only inspection must not 
 On macOS Apple Silicon or Linux x86-64/ARM64 with glibc and OpenSSL 3, download the standalone installer and inspect its options before running it:
 
 ```bash
-curl -fsSL https://structifyclireleases.blob.core.windows.net/prod/install.sh -o /tmp/structify-install.sh
-bash /tmp/structify-install.sh --help
-bash /tmp/structify-install.sh
-structify update --check
+f=$(mktemp) &&
+  curl -fsSL https://structifyclireleases.blob.core.windows.net/prod/install.sh -o "$f" &&
+  bash "$f" --help &&
+  bash "$f" &&
+  rm -f "$f" &&
+  structify update --check
 ```
 
 The default install directory is `~/.local/bin`; ensure it is on PATH. On Windows x86-64, download `install.ps1` from the same release channel, inspect it, and run it with `powershell -ExecutionPolicy Bypass -File install.ps1`; it installs under `%LOCALAPPDATA%\Structify\bin`, updates the user `Path`, and enables `structify update`. Use the installer matching the intended release channel and platform. The release channel and API origin are separate settings.
@@ -62,7 +64,7 @@ Inspect `structify api connectors list --help`, then project only matching conne
 
 ```bash
 structify api connectors list --format json \
-  --query '[?contains(name, `Statsig`)].{id:id,name:name,description:description,secret_names:secrets[].secret_name}'
+  --query '[?contains(name, `"Statsig"`)].{id:id,name:name,description:description,secret_names:secrets[].secret_name}'
 ```
 
 Connector lists may be paginated; inspect `--no-extract` for pagination metadata and use the supported `--limit` and `--offset` parameters when needed. Select the connector appropriate to the requested read or write operation. Resolve its ID live instead of storing a credential or relying on an old ID.
