@@ -14,3 +14,25 @@ Run this in a Claude Code session to install the plugin:
 ```text
 /plugin install structify --marketplace StructifyAI/structify-plugins
 ```
+
+## Claude app
+
+In Claude chat on desktop or web, the skill can load even when the sandbox
+cannot install the Structify CLI. If the installer is blocked by network
+restrictions:
+
+1. Enable **Allow network egress** in **Settings → Capabilities**. On Team or
+   Enterprise, an organization owner can go to **Organization settings →
+   Capabilities**, choose **Allow network egress to package managers and specific
+   domains**, and add the production hosts:
+   - `structifyclireleases.blob.core.windows.net` — installer and downloads
+   - `api.structify.ai` — Structify API
+   - `login.structify.ai` — Structify sign-in
+2. Retry the [CLI installer](skills/structify/SKILL.md#install-or-update) in the
+   environment that will run the CLI.
+3. Run `structify login --no-browser` there and complete sign-in in your browser
+   using the displayed URL and one-time code.
+
+If the sandbox still cannot install or run the CLI, use Claude Code with
+Structify installed and signed in locally. See
+[Claude's network egress settings](https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude).

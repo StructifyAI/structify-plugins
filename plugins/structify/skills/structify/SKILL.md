@@ -36,6 +36,10 @@ f=$(mktemp) &&
 
 The default install directory is `~/.local/bin`; ensure it is on PATH. On Windows x86-64, download `install.ps1` from the same release channel, inspect it, and run it with `powershell -ExecutionPolicy Bypass -File install.ps1`; it installs under `%LOCALAPPDATA%\Structify\bin`, updates the user `Path`, and enables `structify update`. Use the installer matching the intended release channel and platform. The release channel and API origin are separate settings.
 
+### Claude app sandbox
+
+If the Claude app blocks the installer because of sandbox network restrictions, stop and ask the user to enable **Allow network egress** under **Settings → Capabilities**. On Team or Enterprise, ask an organization owner to go to **Organization settings → Capabilities**, choose **Allow network egress to package managers and specific domains**, and add `structifyclireleases.blob.core.windows.net` (installer and downloads), `api.structify.ai` (production API), and `login.structify.ai` (sign-in). Once access is enabled, retry the installer in the environment that will run the CLI, then have the user complete `structify login --no-browser` using the URL and one-time code shown. If the sandbox still cannot install or run the CLI, use Claude Code with Structify installed and signed in locally.
+
 ## Authentication and API origin
 
 To sign in, run `structify login` in your terminal. It prints a one-time code, opens the Structify sign-in page where the user enters it, and saves a CLI key for the team they pick. `structify login --no-browser` prints the URL instead, for a machine without a browser; `--team TEAM_ID` skips the picker. Gov deployments do not offer login.
