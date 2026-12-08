@@ -1,6 +1,6 @@
 {
   "name": "structify",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Use the Structify CLI to work with projects, workflows, and connectors.",
   "author": { "name": "Structify" }
 }
