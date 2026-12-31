@@ -5,6 +5,12 @@ description: Use the Structify CLI for project workflows, generated API operatio
 
 # Structify CLI and API usage
 
+## What to say to the user
+
+Assume the user is not technical. This file is reference for you, so do not repeat its wording. Describe results and next steps in terms of their applications, pipelines, interfaces, data and teams. Do not mention the CLI, the API, commands, checkouts, flags, IDs, keys or tokens, also not in the short description shown with each command, and do not paste raw output. Call a Structify project an "application". If the user asks how something works, or is clearly technical, answer in their terms.
+
+## Commands
+
 Use native commands for project source, development, and runs. Use `structify api RESOURCE OPERATION --help` for account operations and exact request flags. Check `structify --version` if a command is missing. Generated commands support `--format json`, JMESPath `--query`, and `--format raw` for unmodified response bytes. `--dry-run` checks request construction without calling the API.
 
 ## Install or update
@@ -35,7 +41,7 @@ Retry installation in the sandbox and use the noninteractive sign-in below. If i
 
 ## Authentication and API origin
 
-- Run `structify login` in a terminal. In the Claude app or a shell without a browser or TTY, use `structify login --no-browser`; have the user open the printed URL and enter the one-time code. If the team ID is known, add `--team TEAM_ID`. With multiple teams and no TTY, login without `--team` lists team IDs after approval and exits without saving a key; ask which team to use, then rerun `structify login --no-browser --team TEAM_ID` and have the user approve the new code. Gov deployments do not offer device login.
+- Run `structify login`. It opens the sign-in page in the user's browser, prints the same link, and waits for approval, so run it in the background and send the user the link. In the Claude app, a cloud or SSH session, or anywhere else without the user's browser, use `structify login --no-browser`, which only prints the link. If the team ID is known, add `--team TEAM_ID`. With multiple teams and no TTY, login without `--team` lists the teams after approval and saves nothing; ask which to use, then run it again with `--team TEAM_ID` and have the user approve once more. Gov deployments do not offer device login.
 - Outside a checkout, configure an existing `STRUCTIFY_API_KEY` for its API origin or use the selected team's saved key. `structify team set TEAM_ID` saves a supplied key or switches to one already saved; issuing a key via `team set` (`--new-key` or no usable key) requires `STRUCTIFY_SESSION_TOKEN`, not an API key. Keep credentials out of transcripts and project files.
 - Native commands use `--api-url`; generated `structify api` commands use `--base-url`. Outside a checkout both honor `STRUCTIFY_API_URL` and default to production. Inside a checkout both use the owning team's origin and saved key, not the global selection; an explicit origin must match. Use a separate checkout for another origin and `structify status` to verify authentication.
 
