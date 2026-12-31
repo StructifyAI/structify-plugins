@@ -9,6 +9,8 @@ Use native commands for project source, development, and runs. Use `structify ap
 
 ## Install or update
 
+If the `structify:setup` skill is available, use it to install the CLI and sign the user in. Otherwise follow this section and the next.
+
 On macOS Apple Silicon or Linux x86-64/ARM64 with glibc and OpenSSL 3:
 
 ```bash

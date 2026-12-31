@@ -5,15 +5,26 @@ workflows, and work with external services through Structify connectors. The
 bundled skill shows Claude how to discover the commands supported by your CLI
 version and inspect unfamiliar operations before running them.
 
-Before using the skill, [install the Structify CLI](skills/structify/SKILL.md#install-or-update),
-make sure `structify` is on your PATH, and sign in from your terminal with
-`structify login`. Installing the plugin does not install the CLI or sign you in.
+Install the plugin from your terminal:
 
-Run this in a Claude Code session to install the plugin:
+```bash
+claude plugin marketplace add StructifyAI/structify-plugins
+claude plugin install structify@structify-plugins
+```
+
+Then start Claude Code and run:
 
 ```text
-/plugin install structify --marketplace StructifyAI/structify-plugins
+/structify:setup
 ```
+
+Claude installs the [Structify CLI](skills/structify/SKILL.md#install-or-update)
+if it is missing, gives you a link and a one-time code to sign in with, and
+lists your projects to confirm that it works.
+
+When a session starts, the plugin checks whether the CLI is installed and signed
+in, and tells you if setup is still needed. The check reads only local files. The
+plugin never installs anything without you asking for it.
 
 ## Claude app
 
@@ -30,8 +41,8 @@ restrictions:
    - `login.structify.ai` — Structify sign-in
 2. Retry the [CLI installer](skills/structify/SKILL.md#install-or-update) in the
    environment that will run the CLI.
-3. Run `structify login --no-browser` there and complete sign-in in your browser
-   using the displayed URL and one-time code.
+3. Ask Claude to set up Structify, and complete sign-in in your browser using the
+   link and one-time code it gives you.
 
 If the sandbox still cannot install or run the CLI, use Claude Code with
 Structify installed and signed in locally. See
