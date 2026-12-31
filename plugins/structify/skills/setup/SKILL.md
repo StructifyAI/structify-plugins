@@ -59,6 +59,7 @@ Add `--team TEAM_ID` if the team is known. The command waits until the user appr
 - `CLI team: ...`: signed in.
 - `Choose a team to finish signing in`: the account has several teams. Ask the user which of the listed ones to use, then run `structify login --team TEAM_ID` within 10 minutes. It finishes without another approval.
 - Link expired: run it again and send the new link.
+- `Sign-up is disabled` or `User has no memberships`: this email has no Structify team. Accounts are by invitation. If the user has an invitation email, they accept it first; otherwise they ask a team owner to invite them, or sign in with the email that was invited. Then run login again.
 - `does not accept CLI logins`: this deployment has no browser sign-in. The user has to set `STRUCTIFY_API_KEY` in the environment themselves.
 
 If the shell has no background mode, redirect the output to a file, start the command with `nohup ... &`, and read the file.
