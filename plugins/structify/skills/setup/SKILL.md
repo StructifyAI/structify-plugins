@@ -5,7 +5,7 @@ description: Install the Structify CLI and sign the user in. Use when the struct
 
 # Set up Structify
 
-Run the commands yourself. The user only approves the install, enters a one-time code in their browser, and picks a team if they have several. Skip any step that is already done.
+Run the commands yourself. The user only approves the install, approves the sign-in in their browser, and picks a team if they have several. Skip any step that is already done.
 
 ## 1. Check
 
@@ -46,17 +46,19 @@ Intel Macs and Alpine Linux are not supported; tell the user and stop. If a sand
 
 ## 3. Sign in
 
-The command waits until the user approves, so start it in the background:
+At the user's own computer, this opens the sign-in page in their browser:
 
 ```bash
-structify login --no-browser
+structify login
 ```
 
-Add `--team TEAM_ID` if the team is known. Within a few seconds its output has a one-time code and a URL. Send the user both in one message, with the URL as a link, and say you will continue once they approve. When the command exits:
+In the Claude app, a cloud or SSH session, or anywhere else without the user's browser, use `structify login --no-browser`. It only prints the link, which works on any device.
+
+Add `--team TEAM_ID` if the team is known. The command waits until the user approves, so start it in the background. Within a few seconds its output has a sign-in link. Send it to the user in one short message: their browser should have opened, they need to approve the sign-in there, the link is for when it did not open, and you will continue once they approve. When the command exits:
 
 - `CLI team: ...`: signed in.
-- `Pass --team TEAM_ID ...`: the account has several teams, and nothing was saved. Ask the user which of the listed teams to use, then run it again with `--team TEAM_ID` and send the new code. Tell them this second approval is expected.
-- Code expired: run it again and send the new code.
+- `Choose a team to finish signing in`: the account has several teams. Ask the user which of the listed ones to use, then run `structify login --team TEAM_ID` within 10 minutes. It finishes without another approval.
+- Link expired: run it again and send the new link.
 - `does not accept CLI logins`: this deployment has no browser sign-in. The user has to set `STRUCTIFY_API_KEY` in the environment themselves.
 
 If the shell has no background mode, redirect the output to a file, start the command with `nohup ... &`, and read the file.
