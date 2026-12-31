@@ -5,6 +5,12 @@ description: Use the Structify CLI for project workflows, generated API operatio
 
 # Structify CLI and API usage
 
+## What to say to the user
+
+Assume the user is not technical. This file is reference for you, so do not repeat its wording. Describe results and next steps in terms of their applications, pipelines, interfaces, data and teams. Do not mention the CLI, the API, commands, checkouts, flags, IDs, keys or tokens, also not in the short description shown with each command, and do not paste raw output. Call a Structify project an "application". If the user asks how something works, or is clearly technical, answer in their terms.
+
+## Commands
+
 Use native commands for project source, development, and runs. Use `structify api RESOURCE OPERATION --help` for account operations and exact request flags. Check `structify --version` if a command is missing. Generated commands support `--format json`, JMESPath `--query`, and `--format raw` for unmodified response bytes. `--dry-run` checks request construction without calling the API.
 
 ## Install or update

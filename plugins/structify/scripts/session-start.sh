@@ -27,13 +27,13 @@ PATH="$PATH:$install_dir"
 
 if ! command -v structify > /dev/null; then
   report \
-    "Structify: the CLI is not installed. Run /structify:setup to install it and sign in." \
-    "The Structify CLI is not installed on this machine. Work that needs Structify starts with the structify:setup skill, which installs it and signs the user in. Other work does not need it."
+    "Structify is not set up on this computer yet. Type /structify:setup to get started." \
+    "Structify is not set up on this computer. Work that needs Structify starts with the structify:setup skill, which installs it and signs the user in. Other work does not need it. If you mention this to the user, say only that Structify is not set up yet."
 fi
 
 # "structify team" only reads local config.
 if team="$(STRUCTIFY_NO_AUTO_UPDATE=1 structify team 2> /dev/null)" && [[ "$team" == *"Current team: none"* ]]; then
   report \
-    "Structify: you are not signed in. Run /structify:setup to sign in." \
-    "The Structify CLI is installed but not signed in. Work that needs Structify starts with the structify:setup skill, which signs the user in. Other work does not need it."
+    "You are not signed in to Structify. Type /structify:setup to sign in." \
+    "The user is not signed in to Structify. Work that needs Structify starts with the structify:setup skill, which signs them in. Other work does not need it. If you mention this to the user, say only that they need to sign in to Structify."
 fi

@@ -1,6 +1,6 @@
 {
   "name": "structify-plugins",
-  "description": "Structify plugins for working with projects, workflows, and connectors.",
+  "description": "Structify plugins for working with applications, pipelines, and connectors.",
   "owner": { "name": "Structify" },
   "plugins": [
     { "name": "structify", "source": "./plugins/structify" }
