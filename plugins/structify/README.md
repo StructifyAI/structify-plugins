@@ -30,7 +30,6 @@ installing Structify. If that happens:
    domains**, and add the production hosts:
    - `structifyclireleases.blob.core.windows.net` — installer and downloads
    - `api.structify.ai` — Structify API
-   - `login.structify.ai` — Structify sign-in
 2. Ask Claude to set up Structify again, and sign in with the link it gives you.
 
 If that still does not work, use Claude Code on your computer instead. See

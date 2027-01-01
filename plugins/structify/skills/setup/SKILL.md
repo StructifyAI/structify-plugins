@@ -5,7 +5,7 @@ description: Set up Structify on this computer and sign in. Use when the structi
 
 # Set up Structify
 
-Run the commands yourself. The user only approves the install, approves the sign-in in their browser, and picks a team if they have several. Skip any step that is already done.
+Run the commands yourself. The user only approves the install, then picks a team and approves the sign-in in their browser. Skip any step that is already done.
 
 ## What to say to the user
 
@@ -20,8 +20,7 @@ Assume the user is not technical. These steps are notes for you, so do not repea
 For example:
 
 - Signed out: "Structify is installed. You just need to sign in."
-- Waiting: "I've opened the Structify sign-in page in your browser. Sign in and click **Yes**, and I'll carry on from there. If it didn't open, use [this link](URL)."
-- Several teams: "Which team do you want to use: Acme or Globex?" Then: "The sign-in page will open once more. Click **Yes** again to finish."
+- Waiting: "I've opened the Structify sign-in page in your browser. Sign in if it asks you to, check that it shows the code **ABCD-EFGH**, choose your team and click **Approve**, and I'll carry on from there. If it didn't open, use [this link](URL)."
 - Done: "You're signed in to Structify as part of Acme. You have 3 applications, including Sales Reporting. What would you like to do?"
 
 ## 1. Check
@@ -59,7 +58,7 @@ Remove-Item $f
 
 It updates the user PATH for new sessions. In this one, call `$env:LOCALAPPDATA\Structify\bin\structify.exe`.
 
-Intel Macs and Alpine Linux are not supported; tell the user that Structify does not work on this computer yet, and stop. If a sandbox blocks the download, the environment must allow `structifyclireleases.blob.core.windows.net`, `api.structify.ai` and `login.structify.ai`. In the Claude app that is **Settings → Capabilities → Allow network egress**, or **Organization settings → Capabilities** on Team and Enterprise.
+Intel Macs and Alpine Linux are not supported; tell the user that Structify does not work on this computer yet, and stop. If a sandbox blocks the download, the environment must allow `structifyclireleases.blob.core.windows.net` and `api.structify.ai`. In the Claude app that is **Settings → Capabilities → Allow network egress**, or **Organization settings → Capabilities** on Team and Enterprise.
 
 ## 3. Sign in
 
@@ -69,16 +68,15 @@ At the user's own computer, this opens the sign-in page in their browser:
 structify login
 ```
 
-In the Claude app, a cloud or SSH session, or anywhere else without the user's browser, use `structify login --no-browser`. It only prints the link, which works on any device.
+In the Claude app, a cloud or SSH session, or anywhere else without the user's browser, use `structify login --no-browser`. It only prints the link and code, and the link works on any device.
 
-Add `--team TEAM_ID` if the team is known. The command waits until the user approves, so start it in the background. Within a few seconds its output has a sign-in link. Send it to the user as in the example above. If the output also has a one-time code, give them the code to enter on that page. When the command exits:
+The user chooses the team on the page. `--team TEAM_ID` only selects one there in advance. The command waits up to 10 minutes for the approval, so start it in the background. Within a few seconds its output has a link and a short code. Send the user both, as in the example above: the code lets them check that the page belongs to this sign-in, and they do not type it. When the command exits:
 
 - `CLI team: ...`: signed in.
-- `Pass --team TEAM_ID ...`: the account has several teams, and nothing was saved. Ask the user which of the listed ones to use, then run login again with that team's ID in `--team TEAM_ID`. It needs one more approval.
-- The link or code expired: run it again and send the new one.
-- `Could not open a browser`: if the command stopped, run it again with `--no-browser`.
-- `Sign-up is disabled` or `User has no memberships`: this email has no Structify team. Accounts are by invitation. If the user has an invitation email, they accept it first; otherwise they ask a team owner to invite them, or sign in with the email that was invited. Then run login again.
+- `The link expired`: run it again and send the new link and code.
 - `does not accept CLI logins`: this deployment has no browser sign-in. The user needs help from whoever manages Structify at their company, who has to set `STRUCTIFY_API_KEY` in the environment.
+
+If the user says the page does not let them in, their email has no Structify team. Accounts are by invitation. If they have an invitation email, they accept it first; otherwise they ask a team owner to invite them, or sign in with the email that was invited. Then run login again.
 
 If the shell has no background mode, redirect the output to a file, start the command with `nohup ... &`, and read the file.
 
